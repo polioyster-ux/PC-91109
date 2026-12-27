@@ -1,0 +1,153 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\title{Finite moments of the number of surface hopping attempts near a conical intersection}
+\author{Nataliya Polikarpova\\[4pt]
+\small Faculty of Physics, M.V. Lomonosov Moscow State University\\
+\small\href{https://orcid.org/0009-0001-4898-207X}{ORCID 0009-0001-4898-207X}}
+\date{Draft for review}
+\begin{document}
+\maketitle
+\begin{abstract}
+For two-state fewest-switches surface hopping with momentum reversal at frustrated hops, we prove that the number of attempts on a finite time interval has finite moments of every order below $4/3$ for smooth compactly supported initial densities off a transverse conical intersection seam. This includes a finite mean even when the initially active population can be arbitrarily small. We use Qian's comparison for the killed process and estimate the change in the time derivative of the energy gap. Its continuous evolution controls the angular motion of the electronic eigenbasis, while each attempt changes the derivative by at most a constant times the square root of the gap. We obtain alternative A in Physics Commons PC-91109 and a quantitative bound on approach to the seam.
+\end{abstract}
+
+\section{Statement and prior work}
+The distinction between reaching an exact degeneracy and entering a small neighbourhood of it matters in nonadiabatic dynamics \cite{D}. Huang's problem \cite{H,PC} asks whether infinitely many attempts can accumulate at the seam in finite time. Qian \cite{Q} has already proposed an affirmative proof of alternative A and an $O(m^{-1/2})$ bound on the probability of at least $m$ attempts. That bound alone does not give a finite mean. We give the comparison argument in Section~2 for completeness. The additional estimate in Section~3 uses the curvature of the gap to control higher moments.
+
+Write $F=(g,h)$, $r=|F|$, $\Sigma=F^{-1}(0)$ and $E_\pm=E_{\rm avg}\pm r$. The three scalar functions are smooth on $\R^d$, $d\ge2$, $E_-$ is bounded below, and $DF$ has rank two on the nonempty seam $\Sigma$. Use the coupling
+\[
+ D=d_{+-}=-d_{-+}=\frac{g\nabla h-h\nabla g}{2r^2},\qquad d_{ii}=0 .
+\]
+On active sheet $i\in\{-,+\}$ the state $(R,P,c)$ lies in $(\R^d\setminus\Sigma)\times\R^d\times S^3$, with $c\in\mathbb C^2$. Between attempts it obeys
+\[
+ \dot R=P,\qquad \dot P=-\nabla E_i,\qquad
+ \dot c_k=-\mathrm i E_k c_k-\sum_j(P\cdot d_{kj})c_j .
+\]
+Put $w_i=|c_i|^2$ and let $X_i$ denote differentiation along this flow. For $j\ne i$ the attempt rate is given by the population loss rule \cite{R,H}
+\[
+ B_i=X_iw_i=-2\operatorname{Re}(\bar c_i c_j)P\cdot d_{ij},
+ \qquad \lambda_i=(-B_i)_+/w_i ,
+\]
+with rate zero at $w_i=0$. Each segment uses a fresh unit exponential clock in integrated rate. In a common signed momentum coordinate $p$ along $D$, an allowed attempt changes sheet and replaces $p$ by
+$\operatorname{sgn}(p)\sqrt{p^2-2(E_j-E_i)}$. If the radicand is negative, the sheet stays fixed and $p$ is reversed. All other coordinates are unchanged. Where $D=0$ the rate vanishes.
+
+\medskip
+\noindent\textbf{Theorem.}
+Take any initial density as in \cite{PC}, smooth and compactly supported off the seam, relative to phase volume, uniform sphere measure and counting measure on the sheets. For $0<T<\infty$ count all attempts, including reversals, up to $T$ before termination, setting $N_T=\infty$ on accumulation by $T$. Then
+\begin{equation}\label{main}
+ \E N_T^\alpha<\infty\quad(0<\alpha<4/3),\qquad
+ \Prob\{\inf_{0\le t\le T} r(R_t)\le u\}=O_T(\sqrt u)
+ \quad(u\downarrow0).
+\end{equation}
+In the second assertion take the infimum over the live part of the path, including limiting values. Thus neither explosion anywhere nor seam access has positive probability under the minimal convention. The constants may depend on the Hamiltonian and initial law.
+
+\section{Comparison up to killing}
+Let $\nu$ be the product measure just specified and $w=w_i$ on sheet $i$. Use a finite initial measure $\mu=\ind_K w\,\dd\nu$ with $K$ a compact box containing the initial support, including the full electronic sphere and both sheets. Expectations with subscript $\mu$ integrate the path law against this measure without normalization. Energy conservation bounds $|P|$ by a constant $V$ and confines $R$ to a fixed compact set through time $T$ for starts in $K$. Both momenta at an attempt obey this bound. Constants below are uniform in the killing boundary.
+
+Kill upon leaving
+\[
+ G_M=\{\max(|R|,|P|)<M,\ r>1/M,\ w>1/M\},
+\]
+with immediate killing for an initial state outside this set. Count the attempt that kills a path if its image leaves the set. Write $\zeta$ for the killing time. The rate is bounded on each such domain. We claim, following \cite{Q}, that the live law at every fixed time satisfies
+\begin{equation}\label{comparison}
+ \Prob_\mu(Z_t\in\dd z,\ t<\zeta)\le w(z)\,\dd\nu(z).
+\end{equation}
+
+The free flow preserves volume since the nuclear part is Hamiltonian and the fibre map along each nuclear path is unitary. Let $J$ be the attempt map before killing. The flux identity is
+\[
+ J_*(\lambda w\,\dd\nu)=(B_i)_+\,\dd\nu\quad\text{on sheet }i.
+\]
+Indeed, at fixed $R,c,P_\perp$ the two derivatives are opposite linear functions of $p$. On the allowed branches, the lower sheet with $|p|>2\sqrt r$ maps bijectively to the upper sheet with nonzero parallel momentum and conversely. The sign of $p$ is preserved and $|p|\,|\dd p|=|p'|\,|\dd p'|$. The remaining lower branch reflects, changing the sign of $B_-$ with unit absolute Jacobian. These images partition the two sheets up to null sets. The flux vanishes at zero coupling and the threshold sets have zero flux measure.
+
+For details, let $S_t$ transport a density along the free flow, dropping paths that leave $G_M$ and multiplying by $\exp(-\int_0^t\lambda\,\dd s)$. Let $L f$ be the incoming density obtained by pushing $\lambda f$ through $J$ and retaining live images. On the domain, $Lw\le(B_i)_+=X_i w+\lambda w$. Integration along a backward characteristic up to time zero or the boundary gives
+\[
+ S_t w+\int_0^t S_{t-s}Lw\,\dd s\le w .
+\]
+The boundary term discarded here is nonnegative. By conditioning on the last attempt, the live density with at most $k+1$ attempts is $S_t f_0+\int_0^t S_{t-s}L f_s^{(\le k)}\,\dd s$, with $f_0=\ind_{K\cap G_M}w$. Induction from the zero-attempt density $S_t f_0$, followed by monotone convergence, proves \eqref{comparison}. In particular the proof uses no global non-explosion assumption.
+
+\section{A bound from the second derivative of the gap}
+In this section all integrals run over live times up to $T$, and sums include a terminal killing attempt. Put $w=w_{i_t}$ along a segment and define
+\[
+ U=\int\frac{\dd t}{rw},\quad
+ A=\int r(P\cdot D)^2\,\dd t,\quad
+ Y=\sum_{\text{attempts }s}\sqrt{r(R_s)},\quad
+ \Lambda=\int\lambda\,\dd t .
+\]
+For $1<s<2$, Jensen's inequality in time and \eqref{comparison} give
+\begin{equation}\label{U}
+ \E_\mu U^s\le T^s\int_{\mathcal D}r^{-s}w^{1-s}\,\dd\nu\le C_s ,
+\end{equation}
+where $\mathcal D$ is a common bounded box containing the reachable states, with the seam removed. Near the seam use $(g,h)$ as two coordinates by transversality. The radial integral is bounded by a constant times $\int_0^\epsilon v^{1-s}\,\dd v$ in each of finitely many charts. The same exponent occurs for $w$, since in coordinates $c=(\sqrt x e^{\mathrm i\theta},\sqrt{1-x}e^{\mathrm i\varphi})$ normalized sphere measure is $\dd x\,\dd\theta\,\dd\varphi/(2\pi)^2$.
+
+\medskip
+\noindent\textbf{Gap estimate.} Uniformly over the killed paths,
+\begin{equation}\label{gap}
+ A\le C(1+Y),\qquad \Lambda\le 2\sqrt{AU}.
+\end{equation}
+Indeed, write $v=\nabla r\cdot P$. On a free segment, with $\widehat F=F/r$,
+\[
+ \dot v=\frac{|DF\,P|^2-(\widehat F\cdot DF\,P)^2}{r}
+ +\widehat F\cdot D^2F[P,P]-\nabla r\cdot\nabla E_i .
+\]
+The first term is $(g\nabla h\cdot P-h\nabla g\cdot P)^2/r^3
+=4r(P\cdot D)^2$. The remaining terms and $v$ itself are bounded because $|\nabla r|\le\|DF\|$ and $P$ is bounded. An allowed rescaling changes $p$ by at most $2\sqrt r$, by the difference of the squared speeds and preservation of sign. A reversal changes it by less than $4\sqrt r$. Consequently $|\Delta v|\le C\sqrt r$. Summing the segment identities telescopes the endpoint terms up to these jumps, proving the first bound. The second follows from $\lambda\le2|P\cdot D|/\sqrt w$ and Cauchy--Schwarz.
+
+\medskip
+\noindent\textbf{Weighted attempts.}
+Since $r|D|$ is bounded, the integrated rate weighted by the jump size in $Y$ satisfies
+\begin{equation}\label{weighted}
+ L_Y=\int\sqrt r\,\lambda\,\dd t
+ \le C\int(rw)^{-1/2}\,\dd t\le C\sqrt{TU}.
+\end{equation}
+We record the elementary counting estimate used twice below. For a nonnegative bounded predictable weight $b_t\le b_*$ let $W_t$ sum its values at attempts through time $t$ and let $L_b=\int b_t\lambda_t\,\dd t$. For $p>1$,
+\begin{equation}\label{count}
+ \E_\mu W_T^p\le C_{p,b_*,\mu}(1+\E_\mu L_b^p).
+\end{equation}
+In fact the clock density on each segment gives the compensation identity for a nonnegative predictable integrand by conditioning at the segment start and summing. The rate is taken just before killing, so the final attempt is included. Apply this identity to
+$(W_{t-}+b_t)^p-W_{t-}^p\le C_{p,b_*} b_t(1+W_{t-}^{p-1})$.
+Telescoping gives an upper bound $C\E_\mu[(1+W_T^{p-1})L_b]$. Young's inequality absorbs half the left side. These manipulations are finite for each $M$ by bounded rate, and the resulting constants are independent of $M$.
+
+With $b_t=\sqrt r$ and $p=2s$, equations \eqref{U}, \eqref{weighted} and \eqref{count} give $\E_\mu Y^{2s}\le C_s$. Now \eqref{gap} and H\"older's inequality yield
+\[
+ \E_\mu\Lambda^{4s/3}
+ \le C_s\big(\E_\mu(1+Y)^{2s}\big)^{1/3}
+             \big(\E_\mu U^s\big)^{2/3}\le C_s .
+\]
+Taking $b_t=1$ in \eqref{count} proves a uniform $4s/3$ moment bound for the killed count $N_T^{(M)}$.
+
+\section{Removal of the boundaries and the initial weight}
+Couple all killed processes to the minimal process with the same clocks. A positive active population cannot reach zero on a live free segment before an attempt. Up to the first zero the integrated rate dominates $\log(w(0)/w(t))$. Also an attempt almost surely occurs at strictly negative $B_i$ by the clock density, so both populations are then positive. The initial zero set is null. Any threshold ambiguity has probability zero by the flux calculation and \eqref{comparison} on the pre-attempt segment, exhausted over $M$. Equivalently one can first exhaust up to the first attempt and then proceed by induction over finite prefixes.
+
+Each existing finite prefix through an attempt therefore has a positive minimum of $r$ and of the active population on its finitely many closed segments, including the two states at each jump. It survives for all sufficiently large $M$. This holds separately for every prefix even on a putative exploding path. Fatou's lemma gives
+\[
+ \E_\mu N_T^\beta<\infty\qquad(0<\beta<8/3).
+\]
+Here one can choose $1<s<2$ with $4s/3>\beta$. This already excludes explosion for $\mu$ and hence for the initial law $\rho_0\,\dd\nu\ll\mu$.
+
+For $0<\alpha<4/3$ choose $p>2$ so close to two that $p\alpha<8/3$ and put $p'=p/(p-1)<2$. Changing only the initial distribution gives
+\[
+ \E_{\rho_0}N_T^\alpha
+ \le(\E_\mu N_T^{p\alpha})^{1/p}
+ \left(\int_K \rho_0^{p'} w^{1-p'}\,\dd\nu\right)^{1/p'}<\infty .
+\]
+The last integral is finite by the sphere coordinates used in \eqref{U}.
+
+Finally, $r(R_t)$ is Lipschitz with a common constant $C$ on live paths in the box. Use a time grid of spacing $u$ including time zero. If the live infimum is at most $u$, a live grid point has $r\le(2+C)u$, by rounding a live time with $r<2u$ down to the grid. At each fixed live time the bound \eqref{comparison} passes to the minimal process by exhaustion of finite prefixes. The tube has volume $O(u^2)$ in the box. Summing over the grid gives probability $O(u)$ under $\mu$. Under $\rho_0$ the initial set $w\le\delta$ has mass $O(\delta)$, and on its complement the density relative to $\mu$ is at most $\|\rho_0\|_\infty/\delta$. Choosing $\delta=\sqrt u$ proves \eqref{main}. In particular the probability of hitting the seam, including a limiting hit at termination, is zero. \hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{H} X. Huang, \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/9371}{Problem proposal on finite-time accumulation of attempted hops}, Physics Commons, issue 9371.
+\bibitem{PC} Physics Commons, \href{https://openrsi.foundation/openrsi-physics/#commons/p/PC-91109}{PC-91109}, full statement and minimal-process convention.
+\bibitem{Q} Q. Qian, \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/10326}{No finite accumulation of FSSH attempts under frustrated-hop reversal}, issue 10326, \href{https://github.com/QingyunQian/OpenProblemHunter/blob/86afb069e7c8effc845c0e1d37ad31e77088e26e/problems/PC-091109/proof.md}{proof, Sections 1--4}.
+\bibitem{D} J. C. B. Dietschreit, S. Mai and L. Gonz\'alez, \emph{The Entropic Barrier around the Conical Intersection Seam}, \href{https://arxiv.org/abs/2602.02115}{arXiv:2602.02115}.
+\bibitem{R} J. E. Runeson, \emph{On decoherence in surface hopping: the nonadiabaticity threshold}, \href{https://arxiv.org/abs/2507.18381}{arXiv:2507.18381}.
+\end{thebibliography}
+\end{document}
